@@ -85,6 +85,19 @@ java_test(
     ],
 )
 
+# Not a test: prints allocation rates with a Sampler registered. See the class comment for how to
+# run it with and without the agent.
+java_binary(
+    name = "AllocationRecorderBenchmark",
+    srcs = ["AllocationRecorderBenchmark.java"],
+    javacopts = ["-Xlint:all,-options"],
+    main_class = "com.google.monitoring.runtime.instrumentation.AllocationRecorderBenchmark",
+    deps = [
+        ":compile_only_agent",
+        "//src/main/java/com/google/monitoring/runtime/instrumentation:sampler",
+    ],
+)
+
 ### Begin tests of agent integrity / build data stripping
 
 # We avoid making this a java_test because that comes with ASM, which
